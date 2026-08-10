@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Website From Dama For Ndutt 🫶</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:
+        radial-gradient(circle at top,#1976d2,#07152f 55%,#020817);
+    color:white;
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+/* =========================
+   BACKGROUND
+========================= */
+
+.bg-heart{
+    position:fixed;
+    color:#4db8ff;
+    opacity:.35;
+    animation:float 7s linear infinite;
+    pointer-events:none;
+    z-index:0;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(110vh) rotate(0deg);
+        opacity:0;
+    }
+    20%{opacity:.5;}
+    100%{
+        transform:translateY(-15vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* =========================
+   LOCK SCREEN
+========================= */
+
+#lockScreen{
+    position:fixed;
+    inset:0;
+    z-index:999;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:
+        radial-gradient(circle,#1264b3,#020817 70%);
+    padding:20px;
+}
+
+.lock-box{
+    width:100%;
+    max-width:380px;
+    padding:35px 25px;
+    text-align:center;
+    border-radius:30px;
+    background:rgba(255,255,255,.09);
+    border:1px solid rgba(255,255,255,.25);
+    backdrop-filter:blur(15px);
+    box-shadow:0 0 50px rgba(0,150,255,.35);
+    animation:appear 1s ease;
+}
+
+.lock-icon{
+    font-size:65px;
+    animation:bounce 2s infinite;
+}
+
+.lock-box h1{
+    margin:15px 0 8px;
+    font-size:30px;
+}
+
+.lock-box p{
+    opacity:.8;
+    margin-bottom:20px;
+}
+
+.code-input{
+    width:100%;
+    padding:15px;
+    border-radius:15px;
+    border:2px solid #42a5f5;
+    background:rgba(0,0,0,.3);
+    color:white;
+    text-align:center;
+    font-size:25px;
+    letter-spacing:10px;
+    outline:none;
+}
+
+.open-btn{
+    width:100%;
+    margin-top:15px;
+    padding:15px;
+    border:0;
+    border-radius:15px;
+    background:linear-gradient(135deg,#42a5f5,#1565c0);
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 8px 25px rgba(0,120,255,.4);
+}
+
+.error{
+    height:25px;
+    margin-top:10px;
+    color:#ff7b9c;
+}
+
+@keyframes appear{
+    from{opacity:0;transform:scale(.8);}
+    to{opacity:1;transform:scale(1);}
+}
+
+@keyframes bounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+}
+
+/* =========================
+   MAIN
+========================= */
+
+#main{
+    display:none;
+    position:relative;
+    z-index:2;
+    padding-bottom:80px;
+}
+
+.container{
+    width:92%;
+    max-width:600px;
+    margin:auto;
+}
+
+section{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:35px 10px;
+}
+
+.badge{
+    display:inline-block;
+    padding:8px 16px;
+    border-radius:50px;
+    background:rgba(66,165,245,.2);
+    border:1px solid rgba(100,190,255,.5);
+    color:#90caf9;
+    margin-bottom:15px;
+}
+
+h1{
+    font-size:42px;
+    line-height:1.1;
+}
+
+.gradient-text{
+    background:linear-gradient(90deg,#fff,#64b5f6,#bbdefb,#fff);
+    -webkit-background-clip:text;
+    color:transparent;
+    background-size:300%;
+    animation:shine 4s infinite;
+}
+
+@keyframes shine{
+    0%{background-position:0%;}
+    50%{background-position:100%;}
+    100%{background-position:0%;}
+}
+
+.subtitle{
+    margin-top:15px;
+    color:#d6eaff;
+    line-height:1.7;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+.next-btn{
+    margin-top:25px;
+    padding:14px 25px;
+    border:0;
+    border-radius:50px;
+    background:#2196f3;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 5px 25px rgba(33,150,243,.4);
+}
+
+/* =========================
+   PHOTO
+========================= */
+
+.photo-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    width:100%;
+    margin-top:25px;
+}
+
+.photo{
+    width:100%;
+    height:230px;
+    object-fit:cover;
+    border-radius:20px;
+    border:3px solid rgba(144,202,249,.5);
+    box-shadow:0 10px 30px rgba(0,100,255,.25);
+    transition:.4s;
+}
+
+.photo:hover{
+    transform:scale(1.04) rotate(1deg);
+}
+
+/* =========================
+   LETTER
+========================= */
+
+.letter{
+    margin-top:25px;
+    padding:30px 23px;
+    width:100%;
+    border-radius:25px;
+    background:linear-gradient(
+        145deg,
+        rgba(255,255,255,.95),
+        rgba(220,240,255,.95)
+    );
+    color:#123;
+    box-shadow:0 20px 50px rgba(0,0,0,.3);
+    text-align:left;
+    line-height:1.8;
+    position:relative;
+}
+
+.letter:before{
+    content:"💙";
+    position:absolute;
+    font-size:35px;
+    right:20px;
+    top:-20px;
+}
+
+/* =========================
+   TIMELINE
+========================= */
+
+.card{
+    width:100%;
+    margin-top:15px;
+    padding:22px;
+    border-radius:20px;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.15);
+    backdrop-filter:blur(10px);
+    line-height:1.7;
+}
+
+.card h3{
+    color:#64b5f6;
+    margin-bottom:8px;
+}
+
+/* =========================
+   GIFT
+========================= */
+
+.gift-section{
+    min-height:100vh;
+}
+
+.gift-title{
+    margin-bottom:10px;
+}
+
+.gift-sub{
+    opacity:.8;
+    margin-bottom:35px;
+}
+
+.gift{
+    position:relative;
+    width:180px;
+    height:150px;
+    cursor:pointer;
+    margin:30px auto;
+    transition:.3s;
+}
+
+.gift:hover{
+    transform:scale(1.05);
+}
+
+.box{
+    position:absolute;
+    bottom:0;
+    width:180px;
+    height:115px;
+    background:linear-gradient(135deg,#2196f3,#0d47a1);
+    border-radius:8px;
+    box-shadow:0 15px 35px rgba(0,0,0,.4);
+}
+
+.box:before{
+    content:"";
+    position:absolute;
+    left:72px;
+    width:35px;
+    height:115px;
+    background:#90caf9;
+}
+
+.lid{
+    position:absolute;
+    top:25px;
+    left:-8px;
+    width:196px;
+    height:35px;
+    border-radius:8px;
+    background:linear-gradient(135deg,#42a5f5,#1565c0);
+    z-index:3;
+    transition:1s;
+}
+
+.lid:before{
+    content:"";
+    position:absolute;
+    left:80px;
+    width:35px;
+    height:35px;
+    background:#90caf9;
+}
+
+.ribbon{
+    position:absolute;
+    width:35px;
+    height:150px;
+    background:#90caf9;
+    left:72px;
+    z-index:2;
+}
+
+.bow{
+    position:absolute;
+    top:0;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:5;
+}
+
+.bow:before,
+.bow:after{
+    content:"";
+    position:absolute;
+    width:55px;
+    height:35px;
+    border:12px solid #90caf9;
+    border-radius:50%;
+}
+
+.bow:before{
+    right:5px;
+    transform:rotate(30deg);
+}
+
+.bow:after{
+    left:5px;
+    transform:rotate(-30deg);
+}
+
+.gift.open .lid{
+    transform:translateY(-100px) rotate(-12deg);
+}
+
+.gift.open{
+    animation:giftShake .5s;
+}
+
+@keyframes giftShake{
+    0%,100%{transform:rotate(0);}
+    25%{transform:rotate(-5deg);}
+    75%{transform:rotate(5deg);}
+}
+
+/* =========================
+   SURPRISE
+========================= */
+
+#surprise{
+    display:none;
+    animation:surpriseIn 1.5s ease;
+}
+
+@keyframes surpriseIn{
+    from{
+        opacity:0;
+        transform:scale(.5) translateY(80px);
+    }
+    to{
+        opacity:1;
+        transform:scale(1) translateY(0);
+    }
+}
+
+.surprise-box{
+    padding:30px 20px;
+    border-radius:30px;
+    background:rgba(255,255,255,.1);
+    border:1px solid rgba(255,255,255,.2);
+    box-shadow:0 0 50px rgba(33,150,243,.3);
+}
+
+.surprise-box h2{
+    font-size:34px;
+    color:#90caf9;
+}
+
+.surprise-box p{
+    margin-top:18px;
+    line-height:1.9;
+}
+
+/* =========================
+   CONFETTI
+========================= */
+
+.confetti{
+    position:fixed;
+    top:-20px;
+    width:10px;
+    height:18px;
+    z-index:1000;
+    animation:fall 4s linear forwards;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(720deg);
+    }
+}
+
+/* =========================
+   HEART POP
+========================= */
+
+.pop-heart{
+    position:fixed;
+    font-size:25px;
+    pointer-events:none;
+    z-index:1001;
+    animation:heartPop 2s ease-out forwards;
+}
+
+@keyframes heartPop{
+    0%{
+        opacity:1;
+        transform:translate(0,0) scale(.5);
+    }
+    100%{
+        opacity:0;
+        transform:translate(
+            calc(-100px + 200px * var(--x)),
+            -250px
+        ) scale(1.5);
+    }
+}
+
+@media(max-width:450px){
+    h1{font-size:35px;}
+    .photo{height:180px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     FLOATING HEART BACKGROUND
+========================= -->
+
+<div class="bg-heart" style="left:5%;animation-delay:0s">💙</div>
+<div class="bg-heart" style="left:20%;animation-delay:2s">♡</div>
+<div class="bg-heart" style="left:40%;animation-delay:4s">💙</div>
+<div class="bg-heart" style="left:65%;animation-delay:1s">♡</div>
+<div class="bg-heart" style="left:85%;animation-delay:3s">💙</div>
+
+<!-- =========================
+     PASSWORD
+========================= -->
+
+<div id="lockScreen">
+
+    <div class="lock-box">
+
+        <div class="lock-icon">🔐</div>
+
+        <h1>Hello Sayang 💙</h1>
+
+        <p>
+            Hari Spesial Si Pendek Nih...<br>
+            Masukkan kode rahasia dulu ya, kodenya
+            tanggal jadian ndutt✨
+        </p>
+
+        <input
+            type="password"
+            id="code"
+            class="code-input"
+            maxlength="4"
+            inputmode="numeric"
+            placeholder="••••"
+        >
+
+        <button class="open-btn" onclick="checkCode()">
+            BUKA KEJUTAN 💙
+        </button>
+
+        <div id="error" class="error"></div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     MAIN WEBSITE
+========================= -->
+
+<div id="main">
+
+<div class="container">
+
+<!-- HERO -->
+
+<section>
+
+    <span class="badge">For Kesayangan Dama 💙</span>
+
+    <h1 class="gradient-text">
+        Happy Birthday
+        <br>
+        Wardani ✨
+    </h1>
+
+    <h2 style="margin-top:15px;color:#90caf9;">
+        My Little Ndutt 💙
+    </h2>
+
+    <p class="subtitle">
+        Hari ini bukan hari biasa...
+        <br>
+        karena hari ini adalah hari lahirnya
+        seseorang yang begitu spesial.
+    </p>
+
+    <button class="next-btn" onclick="scrollToSection('story')">
+        Ada sesuatu buat Ndutt ↓
+    </button>
+
+</section>
+
+
+<!-- STORY -->
+
+<section id="story">
+
+    <span class="badge">MEMORIES 📸</span>
+
+    <h1 class="gradient-text">
+        Tentang Kita
+    </h1>
+
+    <p class="subtitle">
+        KANGEN BANGET!!! Beberapa foto mungkin sederhana ndutt,
+        tapi setiap kenangan di dalamnya
+        punya cerita sendiri loh ndutt bahwa
+        kita pernah sebahagia dan seceria itu
+    </p>
+
+    <div class="photo-grid">
+
+        <img src="selfie.jpg" class="photo">
+
+        <img src="love.jpg" class="photo">
+
+        <img src="camera.jpg" class="photo">
+
+        <img src="smanbara.jpg" class="photo">
+
+    </div>
+
+    <button class="next-btn" onclick="scrollToSection('letter')">
+        Baca suratnya 💌
+    </button>
+
+</section>
+
+
+<!-- LETTER -->
+
+<section id="letter">
+
+    <span class="badge">A LITTLE MESSAGE 💌</span>
+
+    <h1 class="gradient-text">
+        Untuk Ndutt
+    </h1>
+
+    <div class="letter">
+
+        <p>
+            <b>Happy Birthday, Wardani 💙</b>
+        </p>
+
+        <br>
+
+        <p>
+            Selamat ulang tahun untuk seseorang
+            yang punya tempat spesial di hati.
+        </p>
+
+        <p>
+            Semoga di umur yang baru ini,
+            semua hal baik datang satu per satu.
+            Semoga langkah Ndutt selalu dimudahkan,
+            diberi kesehatan, kebahagiaan,
+            dan dikelilingi orang-orang yang tulus.
+        </p>
+
+        <p>
+            Jangan pernah merasa sendirian ya.
+            Ada banyak alasan untuk tersenyum,
+            dan semoga salah satunya adalah
+            kenangan-kenangan kecil yang kita punya.
+        </p>
+
+        <p>
+            Tetap jadi Ndutt yang aku kenal,
+            yang unik, lucu, dan tentunya
+            sangat berharga, kaka sayang Ndutt
+            i lovee u tol yakult 💙
+        </p>
+
+        <br>
+
+        <p style="text-align:right;">
+            With lots of love,<br>
+            <b>From Dama For Ndutt 💙</b>
+        </p>
+
+    </div>
+
+    <button class="next-btn" onclick="scrollToSection('giftSection')">
+        Masih ada satu kejutan... 🎁
+    </button>
+
+</section>
+
+
+<!-- GIFT -->
+
+<section id="giftSection" class="gift-section">
+
+    <span class="badge">THE LAST SURPRISE 🎁</span>
+
+    <h1 class="gift-title gradient-text">
+        Ada Kado Untuk Ndutt
+    </h1>
+
+    <p class="gift-sub">
+        Tekan kadonya untuk membuka 💙
+    </p>
+
+    <div class="gift" id="gift" onclick="openGift()">
+
+        <div class="bow"></div>
+
+        <div class="lid"></div>
+
+        <div class="box"></div>
+
+        <div class="ribbon"></div>
+
+    </div>
+
+    <p id="tapText">
+        🎁 Klik kado di atas
+    </p>
+
+</section>
+
+
+<!-- FINAL SURPRISE -->
+
+<section id="surprise">
+
+    <div class="surprise-box">
+
+        <div style="font-size:65px;">
+            💙
+        </div>
+
+        <h2>
+            SURPRISE, Tol Yakult! 🎉
+        </h2>
+
+        <p>
+            <b>Happy Birthday, Ndutt! 💙</b>
+        </p>
+
+        <p>
+            Semoga semua doa yang Ndutt panjatkan
+            perlahan menjadi kenyataan.
+        </p>
+
+        <p>
+            Semoga hari-hari Ndutt dipenuhi
+            senyum, kebahagiaan, dan hal-hal
+            indah yang tidak pernah disangka.
+        </p>
+
+        <p>
+            Terima kasih sudah menjadi
+            seseorang yang begitu berarti.
+        </p>
+
+        <p style="font-size:22px;margin-top:25px;">
+            🌷🌸🌺🌼🌷
+        </p>
+
+        <p style="font-size:24px;color:#90caf9;">
+            Happy Birthday, My Ndutt 💙
+        </p>
+
+        <p>
+            Jangan lupa bahagia hari ini,
+            besok, dan seterusnya. ✨
+        </p>
+
+    </div>
+
+</section>
+
+</div>
+</div>
+
+
+<script>
+
+/* =========================
+   PASSWORD
+========================= */
+
+function checkCode(){
+
+    const input = document.getElementById("code").value;
+    const error = document.getElementById("error");
+
+    if(input === "2803"){
+
+        document.getElementById("lockScreen").style.opacity = "0";
+
+        setTimeout(function(){
+
+            document.getElementById("lockScreen").style.display = "none";
+            document.getElementById("main").style.display = "block";
+
+            createHearts();
+
+        },700);
+
+    }else{
+
+        error.innerHTML = "Kode salah 😝 coba lagi!";
+
+        document.getElementById("code").animate([
+            {transform:"translateX(-10px)"},
+            {transform:"translateX(10px)"},
+            {transform:"translateX(-10px)"},
+            {transform:"translateX(0)"}
+        ],300);
+
+    }
+
+}
+
+
+/* ENTER UNTUK BUKA */
+
+document.getElementById("code").addEventListener(
+    "keypress",
+    function(e){
+
+        if(e.key === "Enter"){
+            checkCode();
+        }
+
+    }
+);
+
+
+/* =========================
+   SMOOTH SCROLL
+========================= */
+
+function scrollToSection(id){
+
+    document.getElementById(id).scrollIntoView({
+        behavior:"smooth"
+    });
+
+}
+
+
+/* =========================
+   OPEN GIFT
+========================= */
+
+let giftOpened = false;
+
+function openGift(){
+
+    if(giftOpened) return;
+
+    giftOpened = true;
+
+    const gift = document.getElementById("gift");
+
+    gift.classList.add("open");
+
+    document.getElementById("tapText").innerHTML =
+        "✨ Kadonya sedang dibuka...";
+
+    createConfetti();
+
+    createHeartExplosion();
+
+    setTimeout(function(){
+
+        document.getElementById("surprise").style.display = "flex";
+
+        document.getElementById("surprise")
+            .scrollIntoView({
+                behavior:"smooth"
+            });
+
+        document.getElementById("tapText").innerHTML =
+            "💙 Surprise untuk Ndutt 💙";
+
+        createConfetti();
+        createHeartExplosion();
+
+    },1500);
+
+}
+
+
+/* =========================
+   CONFETTI
+========================= */
+
+function createConfetti(){
+
+    const symbols = ["💙","✨","🎉","💎","🌸","⭐","🎊"];
+
+    for(let i=0;i<45;i++){
+
+        const confetti =
+            document.createElement("div");
+
+        confetti.className = "confetti";
+
+        confetti.innerHTML =
+            symbols[Math.floor(Math.random()*symbols.length)];
+
+        confetti.style.left =
+            Math.random()*100 + "vw";
+
+        confetti.style.fontSize =
+            (12 + Math.random()*20) + "px";
+
+        confetti.style.animationDuration =
+            (2 + Math.random()*3) + "s";
+
+        confetti.style.animationDelay =
+            Math.random()*1.5 + "s";
+
+        document.body.appendChild(confetti);
+
+        setTimeout(function(){
+            confetti.remove();
+        },6000);
+
+    }
+
+}
+
+
+/* =========================
+   HEART EXPLOSION
+========================= */
+
+function createHeartExplosion(){
+
+    const hearts = [
+        "💙",
+        "💙",
+        "💙",
+        "♡",
+        "✨"
+    ];
+
+    for(let i=0;i<30;i++){
+
+        const heart =
+            document.createElement("div");
+
+        heart.className = "pop-heart";
+
+        heart.innerHTML =
+            hearts[Math.floor(Math.random()*hearts.length)];
+
+        heart.style.left =
+            (50 + (Math.random()*30-15)) + "vw";
+
+        heart.style.top =
+            "55vh";
+
+        heart.style.setProperty(
+            "--x",
+            Math.random()
+        );
+
+        heart.style.animationDelay =
+            Math.random()*.5 + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(function(){
+            heart.remove();
+        },2500);
+
+    }
+
+}
+
+
+/* =========================
+   FLOATING HEARTS
+========================= */
+
+function createHearts(){
+
+    setInterval(function(){
+
+        const heart =
+            document.createElement("div");
+
+        heart.className = "bg-heart";
+
+        heart.innerHTML =
+            Math.random() > .5 ? "💙" : "♡";
+
+        heart.style.left =
+            Math.random()*100 + "vw";
+
+        heart.style.fontSize =
+            (15 + Math.random()*30) + "px";
+
+        heart.style.animationDuration =
+            (5 + Math.random()*5) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(function(){
+            heart.remove();
+        },10000);
+
+    },800);
+
+}
+
+</script>
+
+</body>
+</html>
